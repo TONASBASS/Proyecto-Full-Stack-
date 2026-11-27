@@ -4,6 +4,8 @@ import Item from "../models/Item.js";
 import verificarToken from "../middleware/authMiddleware.js";
 import validarItem from "../middleware/validationMiddleware.js";
 
+import validarRol from "../middleware/roleMiddleware.js";
+
 const router = express.Router();
 
 /* CREATE */
@@ -39,17 +41,36 @@ router.get("/", async (req, res) => {
 
     try {
 
+        const { nombre } =
+            req.query;
+
+        let filtro = {};
+
+        if (nombre) {
+
+            filtro.nombre = {
+                $regex: nombre,
+                $options: "i"
+            };
+
+        }
+
         const items =
-            await Item.find();
+            await Item.find(
+                filtro
+            );
 
         res.json(items);
 
     } catch (error) {
 
         res.status(500).json({
-            mensaje: error.message
+            mensaje:
+                error.message
         });
+
     }
+
 });
 
 /* UPDATE */
@@ -83,7 +104,7 @@ router.put("/:id", verificarToken, validarItem, async (req, res) => {
 /* DELETE */
 /*router.delete("/:id", async (req, res) => {*/
 /* protegemos delete */
-router.delete("/:id", verificarToken, async (req, res) => {
+router.delete("/:id", verificarToken, validarRol("admin"), async (req, res) => {
 
     try {
 

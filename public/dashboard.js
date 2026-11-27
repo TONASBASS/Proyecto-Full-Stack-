@@ -254,3 +254,97 @@ btnCerrarSesion.addEventListener(
 // =========================
 
 cargarItems();
+
+// =========================
+// API EXTERNA DIVISAS
+// =========================
+
+const btnConsultarDivisa =
+    document.getElementById(
+        "btnConsultarDivisa"
+    );
+
+const resultadoDivisa =
+    document.getElementById(
+        "resultadoDivisa"
+    );
+
+if (
+    btnConsultarDivisa
+) {
+
+    btnConsultarDivisa.addEventListener(
+        "click",
+        async () => {
+
+            try {
+
+                const respuesta =
+                    await fetch(
+                        "https://open.er-api.com/v6/latest/USD"
+                    );
+
+                const datos =
+                    await respuesta.json();
+
+                resultadoDivisa.innerHTML = `
+
+                    <div class="item-card">
+
+                        <div class="item-badge">
+
+                            API REST Externa
+
+                        </div>
+
+                        <h3>
+
+                            Conversión USD → MXN
+
+                        </h3>
+
+                        <p>
+
+                            <strong>
+
+                                1 USD =
+
+                            </strong>
+
+                            ${datos.rates.MXN}
+                            MXN
+
+                        </p>
+
+                    </div>
+
+                `;
+
+            } catch (error) {
+
+                console.error(
+                    "Error al consultar divisa:",
+                    error
+                );
+
+                resultadoDivisa.innerHTML = `
+
+                    <div class="item-card">
+
+                        <p>
+
+                            Error al consultar el tipo de cambio.
+
+                        </p>
+
+                    </div>
+
+                `;
+
+            }
+
+        }
+
+    );
+
+}
