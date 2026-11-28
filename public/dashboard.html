@@ -16,146 +16,162 @@
 </head>
 
 <body>
+    <div id="app">
+        <div class="contenedor-dashboard">
 
-    <div class="contenedor-dashboard">
+            <!-- ENCABEZADO -->
 
-        <!-- ENCABEZADO -->
+            <header class="encabezado">
 
-        <header class="encabezado">
+                <div>
 
-            <div>
+                    <h1>Panel de Administración</h1>
 
-                <h1>Panel de Administración</h1>
-
-                <p>
-                    Gestión de registros almacenados en MongoDB
-                </p>
-
-            </div>
-
-            <button id="btnCerrarSesion">
-
-                Cerrar Sesión
-
-            </button>
-
-        </header>
-
-        <!-- FORMULARIO -->
-
-        <section class="formulario-section">
-
-            <h2>Registrar Nuevo Item</h2>
-
-            <p class="descripcion-formulario">
-                Complete la información para almacenar un nuevo registro en la base de datos.
-            </p>
-
-            <form id="itemForm">
-
-                <div class="grupo-campos">
-
-                    <div class="campo">
-
-                        <label for="nombre">
-                            Nombre
-                        </label>
-
-                        <input
-                            type="text"
-                            id="nombre"
-                            placeholder="Ej. Producto A"
-                            required>
-
-                    </div>
-
-                    <div class="campo">
-
-                        <label for="descripcion">
-                            Descripción
-                        </label>
-
-                        <textarea
-                            id="descripcion"
-                            rows="4"
-                            placeholder="Ingrese una descripción"
-                            required>
-                        </textarea>
-
-                    </div>
+                    <p>
+                        Gestión de registros almacenados en MongoDB
+                    </p>
 
                 </div>
 
-                <button
-                    type="submit"
-                    class="btn-guardar">
+                <button @click="cerrarSesion">
 
-                    Guardar Registro
+                    Cerrar Sesión
 
                 </button>
 
-            </form>
+            </header>
 
-        </section>
+            <!-- FORMULARIO -->
 
-        <!-- LISTA DE ITEMS -->
+            <section class="formulario-section">
 
-        <section class="lista-section">
+                <h2>Registrar Nuevo Item</h2>
 
-            <h2>Registros Guardados</h2>
+                <p class="descripcion-formulario">
+                    Complete la información para almacenar un nuevo registro en la base de datos.
+                </p>
 
-            <p class="descripcion-formulario">
-                Información obtenida directamente desde MongoDB mediante la API REST.
-            </p>
+                <form @submit.prevent="guardarItem">
 
-            <div id="listaItems">
+                    <div class="grupo-campos">
 
-                <!--
-                dashboard.js insertará aquí
-                dinámicamente los registros.
-                -->
+                        <div class="campo">
+
+                            <label for="nombre">
+                                Nombre
+                            </label>
+
+                            <input                                
+                                type="text"
+                                v-model="nombre"
+                                placeholder="Ej. Producto A"
+                                required>
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="descripcion">
+                                Descripción
+                            </label>
+
+                            <textarea
+                                v-model="descripcion"
+                                rows="4"
+                                placeholder="Ingrese una descripción"
+                                required>
+                            </textarea>
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn-guardar">
+
+                        Guardar Registro
+
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- LISTA DE ITEMS -->
+
+            <section class="lista-section">
+
+                <h2>Registros Guardados</h2>
+
+                <p class="descripcion-formulario">
+                    Información obtenida directamente desde MongoDB mediante la API REST.
+                </p>
+
+                <div>
+
+                <div
+                    v-for="item in items"
+                    :key="item._id"
+                    class="item-card">
+
+                    <h3>
+                        {{ item.nombre }}
+                    </h3>
+
+                    <p>
+                        {{ item.descripcion }}
+                    </p>
+
+                    <button
+                        @click="eliminarItem(item._id)">
+                        Eliminar
+                    </button>
+
+                </div>
 
             </div>
 
-        </section>
+            </section>
 
-         <!-- API EXTERNA DIVISAS -->
+            <!-- API EXTERNA DIVISAS -->
 
-        <section class="lista-section">
+            <section class="lista-section">
 
-            <h2>
+                <h2>
 
-                Tipo de Cambio USD → MXN
+                    Tipo de Cambio USD → MXN
 
-            </h2>
+                </h2>
 
-            <p class="descripcion-formulario">
+                <p class="descripcion-formulario">
 
-                Información obtenida desde una API REST externa.
+                    Información obtenida desde una API REST externa.
 
-            </p>
+                </p>
 
-            <button
-                type="button"
-                id="btnConsultarDivisa"
-                class="btn-guardar">
+                <button
+                    type="button"
+                    @click="consultarDivisa"
+                    class="btn-guardar">
+                    Consultar Tipo de Cambio
 
-                Consultar Tipo de Cambio
+                </button>
 
-            </button>
+                <br><br>
 
-            <br><br>
+                <div>
+                    {{ resultadoDivisa }}
+                </div>
 
-            <div id="resultadoDivisa">
+            </section>
 
-            </div>
+        </div>
 
-        </section>
+    </div>    
 
-    </div>
-
-    <script src="dashboard.js"></script>
-
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="dashboard-vue.js"></script>
 </body>
 
 </html>

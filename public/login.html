@@ -10,53 +10,57 @@
 </head>
 
 <body>
+    <div id="app">
+        <div class="login-container">
 
-    <div class="login-container">
+            <div class="login-card">
 
-        <div class="login-card">
+                <h1>Iniciar Sesión</h1>
 
-            <h1>Iniciar Sesión</h1>
+                <p class="subtitulo">
+                    Acceso a la aplicación Full Stack
+                </p>
 
-            <p class="subtitulo">
-                Acceso a la aplicación Full Stack
-            </p>
+                <form @submit.prevent="login">
 
-            <form id="loginForm">
+                    <div class="campo">
+                        <label for="usuario">Usuario</label>
 
-                <div class="campo">
-                    <label for="usuario">Usuario</label>
+                        <input
+                            type="text"
+                            v-model="usuario"
+                            placeholder="Ingrese su usuario"
+                            required>
+                    </div>
 
-                    <input
-                        type="text"
-                        id="usuario"
-                        placeholder="Ingrese su usuario"
-                        required>
-                </div>
+                    <div class="campo">
+                        <label for="password">Contraseña</label>
 
-                <div class="campo">
-                    <label for="password">Contraseña</label>
+                        <input
+                            type="password"
+                            v-model="password"
+                            placeholder="Ingrese su contraseña"
+                            required>
+                    </div>
 
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Ingrese su contraseña"
-                        required>
-                </div>
+                    <button type="submit">
+                        Iniciar Sesión
+                    </button>
 
-                <button type="submit">
-                    Iniciar Sesión
-                </button>
+                </form>
 
-            </form>
+                <p
+                    :style="{ color: colorMensaje }">
+                    {{ mensaje }}
+                </p>
 
-            <p id="mensaje"></p>
-
+            </div>
         </div>
-
+            
     </div>
 
-    <script src="login.js"></script>
-
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="login-vue.js"></script>
 </body>
 
 </html>
