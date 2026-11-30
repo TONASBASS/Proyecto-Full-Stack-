@@ -165,6 +165,37 @@ button:hover {
 }
 
 /* =========================
+   BOTONES CRUD
+========================= */
+
+.btn-editar {
+    background-color: #2a5298;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.btn-editar:hover {
+    background-color: #2a5298;
+}
+
+.btn-eliminar {
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-eliminar:hover {
+    background-color: #b91c1c;
+}
+
+/* =========================
    DASHBOARD
 ========================= */
 
@@ -277,11 +308,13 @@ button:hover {
     width: 100%;
 }
 
+
+
 /* =========================
    LISTA ITEMS
 ========================= */
 
-#listaItems {
+.lista-items {
 
     display: grid;
 
@@ -311,6 +344,22 @@ button:hover {
         0 8px 20px rgba(0, 0, 0, 0.1);
 
     transition: 0.3s;
+}
+
+.item-card-acciones {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 15px;
+
+}
+
+.item-card-acciones button {
+
+    flex: 1;
+
 }
 
 .item-card:hover {
@@ -360,16 +409,26 @@ button:hover {
     margin-bottom: 20px;
 }
 
-.item-card button {
+.item-card-acciones {
 
-    width: 100%;
+    display: flex;
 
-    background: #ca4552d6;
+    gap: 10px;
+
+    margin-top: 15px;
+
 }
 
-.item-card button:hover {
+.item-card button {
 
-    background: #b02a37;
+    width: auto;
+
+    min-width: 100px;
+
+    margin-right: 8px;
+
+    display: inline-block;
+
 }
 
 /* =========================

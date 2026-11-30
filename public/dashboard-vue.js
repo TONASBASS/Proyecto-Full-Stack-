@@ -11,7 +11,11 @@ createApp({
 
             items: [],
 
-            resultadoDivisa: ""
+            resultadoDivisa: "",
+
+            modoEdicion: false,
+
+            idEditar: null
 
         };
 
@@ -57,32 +61,40 @@ createApp({
 
             try {
 
+                let url =
+                    "/api/items";
+
+                let metodo =
+                    "POST";
+
+                if (this.modoEdicion) {
+
+                    url =
+                        `/api/items/${this.idEditar}`;
+
+                    metodo =
+                        "PUT";
+
+                }
+
                 const respuesta =
                     await fetch(
-                        "/api/items",
+                        url,
                         {
-                            method: "POST",
+                            method: metodo,
 
                             headers: {
-
                                 "Content-Type":
                                     "application/json",
 
                                 "Authorization":
                                     token
-
                             },
 
                             body: JSON.stringify({
-
-                                nombre:
-                                    this.nombre,
-
-                                descripcion:
-                                    this.descripcion
-
+                                nombre: this.nombre,
+                                descripcion: this.descripcion
                             })
-
                         }
                     );
 
@@ -91,18 +103,33 @@ createApp({
                     this.nombre = "";
                     this.descripcion = "";
 
-                    this.cargarItems();
+                    this.modoEdicion = false;
+                    this.idEditar = null;
 
+                    this.cargarItems();
                 }
 
             } catch (error) {
 
-                console.error(
-                    "Error al guardar:",
-                    error
-                );
+                console.error(error);
 
             }
+
+        },
+
+        editarItem(item) {
+
+            this.nombre =
+                item.nombre;
+
+            this.descripcion =
+                item.descripcion;
+
+            this.idEditar =
+                item._id;
+
+            this.modoEdicion =
+                true;
 
         },
 
